@@ -74,10 +74,28 @@ export const questions: readonly QuizQuestion[] = [
         ],
     },
     {
+        id: "lugaresFavoritos",
+        prompt: "Quando dá vontade de sair, que tipos de lugares você gosta de frequentar?",
+        type: "multi",
+        act: 3,
+        optional: true,
+        options: [
+            { label: "Cafeterias e lugares para um café", emoji: "☕", value: "cafeterias" },
+            { label: "Restaurantes e lugares para comer", emoji: "🍽️", value: "restaurantes" },
+            { label: "Barzinhos e lugares com música ao vivo", emoji: "🎵", value: "barzinhos" },
+            { label: "Parques, praças e natureza", emoji: "🌿", value: "natureza" },
+            { label: "Cinema, teatro e espaços culturais", emoji: "🎬", value: "cultura" },
+            { label: "Shows, festas e eventos", emoji: "🎉", value: "eventos" },
+            { label: "Shopping e passeios pela cidade", emoji: "🛍️", value: "cidade" },
+            { label: "Prefiro programas em casa", emoji: "🏡", value: "em_casa" },
+            { label: "Outros tipos de lugares", emoji: "✨", value: "outros" },
+        ],
+    },
+    {
         id: "ambientePreferido",
         prompt: "Na hora de escolher um lugar para passar um tempo e conversar, qual ambiente combina mais com você?",
         type: "choice",
-        act: 2,
+        act: 3,
         options: [
             { label: "Uma cafeteria tranquila e aconchegante", emoji: "☕", value: "cafeteria_tranquila" },
             { label: "Um restaurante com um ambiente agradável", emoji: "🍽️", value: "restaurante_agradavel" },
@@ -86,10 +104,19 @@ export const questions: readonly QuizQuestion[] = [
         ],
     },
     {
+        id: "lugarEspecial",
+        prompt: "Tem algum lugar que você adora ou que gostaria de conhecer? Se quiser, me conta um pouquinho.",
+        type: "text",
+        act: 3,
+        placeholder: "Pode ser um tipo de lugar ou um passeio que você tem vontade de fazer...",
+        maxLength: 200,
+        optional: true,
+    },
+    {
         id: "descobertaSobreVoce",
         prompt: "O que alguém provavelmente só descobriria sobre você depois de te conhecer melhor?",
         type: "choice",
-        act: 3,
+        act: 4,
         options: [
             { label: "Meu senso de humor é meio duvidoso", emoji: "😂", value: "humor_duvidoso" },
             { label: "Sou mais sentimental do que pareço", emoji: "💜", value: "mais_sentimental" },
@@ -101,7 +128,7 @@ export const questions: readonly QuizQuestion[] = [
         id: "comidaIrresistivel",
         prompt: "Qual comida você dificilmente recusaria?",
         type: "text",
-        act: 3,
+        act: 4,
         placeholder: "Pode ser qualquer coisa...",
         maxLength: 80,
     },
@@ -109,17 +136,19 @@ export const questions: readonly QuizQuestion[] = [
         id: "perguntaQueFaltou",
         prompt: "Tem alguma pergunta que você gostaria que eu tivesse feito, mas não fiz? 👀",
         type: "text",
-        act: 3,
+        act: 4,
         placeholder: "Pode contar, fiquei curioso...",
         maxLength: 200,
+        optional: true,
     },
     {
         id: "sugestaoComentario",
         prompt: "Antes de terminar... quer deixar alguma sugestão ou comentário? 💌",
         type: "text",
-        act: 3,
+        act: 4,
         placeholder: "Esse espaço é todo seu...",
         maxLength: 350,
+        optional: true,
     },
 ] satisfies readonly QuizQuestion[];
 
@@ -148,7 +177,7 @@ export function getReaction(
 
         return {
             text: mensagens[resposta] ?? "Primeira pista registrada.",
-            symbol: "01",
+            symbol: String(questions.findIndex((question) => question.id === perguntaId) + 1).padStart(2, "0"),
             duration: 2250,
             tone: "quick",
         };
@@ -164,7 +193,7 @@ export function getReaction(
 
         return {
             text: mensagens[resposta] ?? "Essa eu precisava saber.",
-            symbol: "04",
+            symbol: String(questions.findIndex((question) => question.id === perguntaId) + 1).padStart(2, "0"),
             duration: 2250,
             tone: "quick",
         };
@@ -180,7 +209,7 @@ export function getReaction(
 
         return {
             text: mensagens[resposta] ?? "Mais uma pista guardada.",
-            symbol: "06",
+            symbol: String(questions.findIndex((question) => question.id === perguntaId) + 1).padStart(2, "0"),
             duration: 2250,
             tone: "quick",
         };
@@ -196,7 +225,7 @@ export function getReaction(
 
         return {
             text: mensagens[resposta] ?? "Agora entramos na parte menos óbvia.",
-            symbol: "08",
+            symbol: String(questions.findIndex((question) => question.id === perguntaId) + 1).padStart(2, "0"),
             duration: 2250,
             tone: "turn",
         };

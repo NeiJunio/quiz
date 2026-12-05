@@ -34,6 +34,10 @@ const actDetails: Record<QuizAct, { title: string; shortLabel: string }> = {
         shortLabel: "Preferências",
     },
     3: {
+        title: "Seus lugares favoritos",
+        shortLabel: "Lugares",
+    },
+    4: {
         title: "Um pouquinho além do óbvio",
         shortLabel: "Além do óbvio",
     },
@@ -218,7 +222,7 @@ export default function Quiz() {
                     <button className={styles.backButton} type="button" onClick={voltar}>
                         <span aria-hidden="true">←</span> Voltar
                     </button>
-                    <p aria-hidden="true">{details.shortLabel} · {indicePergunta + 1}/11</p>
+                    <p aria-hidden="true">{details.shortLabel} · {indicePergunta + 1}/{questions.length}</p>
                 </div>
             </section>
         );
@@ -292,7 +296,7 @@ export default function Quiz() {
             ? perguntaAtual.act
             : tela === "inicio" || tela === "apresentacao"
                 ? 1
-                : 3;
+                : 4;
 
     return (
         <div className={styles.experience} data-act={actVisual}>

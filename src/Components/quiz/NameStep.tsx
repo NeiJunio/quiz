@@ -1,3 +1,4 @@
+import { questions } from "@/data/questions";
 import { useState, type FormEvent } from "react";
 
 import styles from "./NameStep.module.css";
@@ -34,7 +35,7 @@ export default function NameStep({
         <section className={styles.card} aria-labelledby="titulo-inicial">
             <div className={styles.index} aria-hidden="true">
                 <span>ARQUIVO</span>
-                <strong>00/11</strong>
+                <strong>00/{questions.length}</strong>
             </div>
 
             <div className={styles.mark} aria-hidden="true">
@@ -102,7 +103,7 @@ export default function NameStep({
                 </button>
             </form>
 
-            <p className={styles.footnote}>Leva só alguns minutos · 11 pistas</p>
+            <p className={styles.footnote}>Leva só alguns minutos · {questions.length} pistas</p>
         </section>
     );
 }

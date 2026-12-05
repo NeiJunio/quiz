@@ -1,3 +1,4 @@
+import { questions } from "@/data/questions";
 import styles from "./Intro.module.css";
 
 type IntroProps = {
@@ -13,7 +14,7 @@ export default function Intro({ nome, onStart, onBack }: IntroProps) {
         <section className={styles.letter} aria-labelledby="titulo-bilhete">
             <header className={styles.letterHead}>
                 <p>Para · {nome}</p>
-                <p>11 pistas</p>
+                <p>{questions.length} pistas</p>
             </header>
 
             <div className={styles.seal} aria-hidden="true">
@@ -27,7 +28,7 @@ export default function Intro({ nome, onStart, onBack }: IntroProps) {
             </h1>
 
             <p className={styles.message}>
-                Nada comprometedor… eu acho. São escolhas rápidas, pequenas pistas e
+                São escolhas rápidas, pequenas pistas e
                 um pouco de curiosidade até a revelação final.
             </p>
 

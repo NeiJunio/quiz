@@ -114,9 +114,14 @@ export async function POST(request: Request) {
     }
 
 
-    // 3. Valida as onze respostas.
+    // 3. Valida as respostas conforme a definição de cada pergunta.
     for (const pergunta of questions) {
         const resposta = respostas[pergunta.id];
+
+        const opcional = pergunta.type !== "choice" && pergunta.optional;
+        if (opcional && (resposta === undefined || (typeof resposta === "string" && !resposta.trim()))) {
+            continue;
+        }
 
         if (
             typeof resposta !== "string" ||
@@ -129,6 +134,13 @@ export async function POST(request: Request) {
                 },
                 { status: 400 }
             );
+        }
+
+        if (pergunta.type === "multi") {
+            const valores = resposta.split(",");
+            if (new Set(valores).size !== valores.length || valores.some((valor) => !pergunta.options.some((opcao) => opcao.value === valor))) {
+                return Response.json({ ok: false, erro: `Alternativas inválidas: ${pergunta.id}` }, { status: 400 });
+            }
         }
 
         if (pergunta.type === "choice") {
@@ -164,7 +176,7 @@ export async function POST(request: Request) {
     // 4. Monta o conteúdo do e-mail.
     const conteudoRespostas = questions
         .map((pergunta, indice) => {
-            const resposta = respostas[pergunta.id] as string;
+            const resposta = typeof respostas[pergunta.id] === "string" ? (respostas[pergunta.id] as string) : "";
             const respostaLegivel = pergunta.type === "choice"
                 ? pergunta.options.find((opcao) => opcao.value === resposta)
                 : null;
@@ -173,7 +185,9 @@ export async function POST(request: Request) {
                 `${indice + 1}. ${pergunta.prompt}\n` +
                 `Resposta: ${respostaLegivel
                     ? `${respostaLegivel.emoji} ${respostaLegivel.label}`
-                    : resposta.trim()}`
+                    : pergunta.type === "multi" && resposta.trim()
+                        ? pergunta.options.filter((opcao) => resposta.split(",").includes(opcao.value)).map((opcao) => `${opcao.emoji} ${opcao.label}`).join("; ")
+                        : resposta.trim() || "Não respondeu"}`
             );
         })
         .join("\n\n");

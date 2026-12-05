@@ -20,6 +20,7 @@ export default function QuestionCard({
 }: QuestionCardProps) {
     const [texto, setTexto] = useState(respostaSelecionada ?? "");
     const [erro, setErro] = useState("");
+    const [selecionadas, setSelecionadas] = useState<string[]>(() => respostaSelecionada ? respostaSelecionada.split(",").filter(Boolean) : []);
     const tituloId = useId();
     const contadorId = useId();
     const erroId = useId();
@@ -28,7 +29,7 @@ export default function QuestionCard({
         event.preventDefault();
         const resposta = texto.trim();
 
-        if (resposta.length < 2) {
+        if (resposta.length < 2 && !(pergunta.type === "text" && pergunta.optional && resposta.length === 0)) {
             setErro("Conte pelo menos um pouquinho antes de continuar.");
             return;
         }
@@ -62,9 +63,29 @@ export default function QuestionCard({
                         />
                     ))}
                 </div>
+            ) : pergunta.type === "multi" ? (
+                <div className={styles.textForm}>
+                    <p className={styles.multiHelper}>Marque quantas opções quiser. Não precisa escolher só uma!</p>
+                    <div className={styles.options} role="group" aria-labelledby={tituloId}>
+                        {pergunta.options.map((opcao, indice) => (
+                            <OptionButton
+                                key={opcao.value}
+                                option={opcao}
+                                index={indice}
+                                selected={selecionadas.includes(opcao.value)}
+                                onSelect={(valor) => setSelecionadas((atuais) =>
+                                    atuais.includes(valor) ? atuais.filter((item) => item !== valor) : [...atuais, valor]
+                                )}
+                            />
+                        ))}
+                    </div>
+                    <button className={styles.saveButton} type="button" onClick={() => onResponder(pergunta.options.filter((opcao) => selecionadas.includes(opcao.value)).map((opcao) => opcao.value).join(","))}>
+                        {selecionadas.length ? "Guardar resposta" : "Prefiro pular"} <span aria-hidden="true">→</span>
+                    </button>
+                </div>
             ) : (
                 <form className={styles.textForm} onSubmit={enviarTexto} noValidate>
-                    <label htmlFor={`resposta-${pergunta.id}`}>Sua resposta</label>
+                    <label htmlFor={`resposta-${pergunta.id}`}>Sua resposta{pergunta.optional ? " (opcional)" : ""}</label>
 
                     <textarea
                         name={pergunta.id}
@@ -95,7 +116,7 @@ export default function QuestionCard({
                     )}
 
                     <button className={styles.saveButton} type="submit">
-                        Guardar resposta <span aria-hidden="true">→</span>
+                        {pergunta.optional && !texto.trim() ? "Prefiro pular" : "Guardar resposta"} <span aria-hidden="true">→</span>
                     </button>
                 </form>
             )}

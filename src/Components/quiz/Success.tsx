@@ -1,3 +1,4 @@
+import { questions } from "@/data/questions";
 import styles from "./Success.module.css";
 
 type SuccessProps = {
@@ -30,12 +31,12 @@ export default function Success({ nome }: SuccessProps) {
                 </p>
                 <p>
                     Obrigado por entrar na brincadeira e dividir alguns minutos — e
-                    onze boas pistas — comigo.
+                    algumas boas pistas — comigo.
                 </p>
             </div>
 
             <div className={styles.finalNote}>
-                <span aria-hidden="true">11/11</span>
+                <span aria-hidden="true">{questions.length}/{questions.length}</span>
                 <p>No fim, a curiosidade era toda minha.</p>
             </div>
         </section>

@@ -6,6 +6,8 @@ export type AnswerKey =
     | "estiloPlanejamento"
     | "destinoFimDeSemana"
     | "coisasQueFazemSorrir"
+    | "lugaresFavoritos"
+    | "lugarEspecial"
     | "ambientePreferido"
     | "descobertaSobreVoce"
     | "comidaIrresistivel"
@@ -20,7 +22,7 @@ export interface QuizOption {
     value: string;
 }
 
-export type QuizAct = 1 | 2 | 3;
+export type QuizAct = 1 | 2 | 3 | 4;
 
 type FourOptions = readonly [
     QuizOption,
@@ -44,6 +46,13 @@ export interface TextQuestion extends BaseQuestion {
     type: "text";
     placeholder: string;
     maxLength: number;
+    optional?: boolean;
 }
 
-export type QuizQuestion = ChoiceQuestion | TextQuestion;
+export interface MultiQuestion extends BaseQuestion {
+    type: "multi";
+    options: readonly QuizOption[];
+    optional?: boolean;
+}
+
+export type QuizQuestion = ChoiceQuestion | TextQuestion | MultiQuestion;

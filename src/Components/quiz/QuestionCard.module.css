@@ -367,3 +367,10 @@
     display: none;
   }
 }
+
+.multiHelper {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}

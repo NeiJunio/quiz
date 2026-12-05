@@ -28,6 +28,11 @@
 }
 
 .experience[data-act="3"] {
+  --act-accent: #a7dfd0;
+  --act-soft: rgba(92, 170, 155, 0.16);
+}
+
+.experience[data-act="4"] {
   --act-accent: #d0a9ff;
   --act-soft: rgba(159, 91, 219, 0.18);
   background:
