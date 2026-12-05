@@ -82,6 +82,7 @@ export const questions: readonly QuizQuestion[] = [
         options: [
             { label: "Cafeterias e lugares para um café", emoji: "☕", value: "cafeterias" },
             { label: "Restaurantes e lugares para comer", emoji: "🍽️", value: "restaurantes" },
+            { label: "Restaurantes aconchegantes e lugares mais intimistas", emoji: "🕯️", value: "restaurantes_aconchegantes" },
             { label: "Barzinhos e lugares com música ao vivo", emoji: "🎵", value: "barzinhos" },
             { label: "Parques e lugares em meio à natureza", emoji: "🌿", value: "natureza" },
             { label: "Cinema, teatro e espaços culturais", emoji: "🎬", value: "cultura" },
