@@ -86,6 +86,7 @@ export const questions: readonly QuizQuestion[] = [
             { label: "Parques, praças e natureza", emoji: "🌿", value: "natureza" },
             { label: "Cinema, teatro e espaços culturais", emoji: "🎬", value: "cultura" },
             { label: "Shows, festas e eventos", emoji: "🎉", value: "eventos" },
+            { label: "Quermesses, festas juninas e feiras locais", emoji: "🎪", value: "quermesses_feiras" },
             { label: "Shopping e passeios pela cidade", emoji: "🛍️", value: "cidade" },
             { label: "Prefiro programas em casa", emoji: "🏡", value: "em_casa" },
             { label: "Outros tipos de lugares", emoji: "✨", value: "outros" },
